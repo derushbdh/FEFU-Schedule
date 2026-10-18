@@ -13,7 +13,7 @@ class Group(Base):
     name: Mapped[str] = mapped_column(String(50), unique=True, index=True)
 
     users: Mapped[list['User']] = relationship(back_populates='group')
-    lessons: Mapped[list['Lesson']] = relationship(back_populates='lessons')
+    lessons: Mapped[list['Lesson']] = relationship(back_populates='group')
 
 
 class Lesson(Base):
