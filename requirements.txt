@@ -1,0 +1,7 @@
+alembic
+asyncpg
+fastapi
+uvicorn
+sqlalchemy
+httpx
+pydantic-settings
