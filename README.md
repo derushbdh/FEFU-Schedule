@@ -9,6 +9,10 @@ Mobile app for FEFU schedule viewing
 
 ---
 
+## Features
+
+- **User Authentication:**
+
 ## Tech stack
 
 - **Framework:** Fast API
