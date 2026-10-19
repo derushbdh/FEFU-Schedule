@@ -12,6 +12,7 @@ Mobile app for FEFU schedule viewing
 ## Features
 
 - **User Authentication:** JWT-based login
+- **Schedule viewing:**
 
 ## Tech stack
 
