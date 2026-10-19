@@ -10,7 +10,7 @@ class Group(Base):
     __tablename__ = 'groups'
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
-    name: Mapped[str] = mapped_column(String(50), unique=True, index=True)
+    name: Mapped[str] = mapped_column(unique=True, index=True)
 
     users: Mapped[list['User']] = relationship(back_populates='group')
     lessons: Mapped[list['Lesson']] = relationship(back_populates='group')
