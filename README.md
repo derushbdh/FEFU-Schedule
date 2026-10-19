@@ -8,3 +8,14 @@
 Mobile app for FEFU schedule viewing
 
 ---
+
+## Tech stack
+
+- **Framework:** Fast API
+- **ORM:** SQLAlchemy
+- **Database:** PostgreSQL
+- **Migrations:** Alembic
+- **Validation:** Pydantic
+- **Containerization:** Docker & Docker compose
+
+---
