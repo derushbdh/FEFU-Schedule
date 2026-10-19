@@ -4,3 +4,6 @@
 ![AsyncFastAPI](https://img.shields.io/badge/Async-asyncpg%20%7C%20FastAPI-blue?style=for-the-badge)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+
+Mobile app for FEFU schedule viewing
+---
