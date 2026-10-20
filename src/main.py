@@ -3,9 +3,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.models import User
 from src.db import get_db
-from src.crud import parse_schedule, get_user_by_email
+from src.crud import parse_schedule, get_user_by_email, save_notifications_settings
 from src.auth import get_current_user, create_access_token, verify_password
-from src.schemas import UserLogin
+from src.schemas import UserLogin, NotificationSettingsSchema
 
 
 app = FastAPI(title='FEFU Schedule API')
@@ -38,3 +38,13 @@ async def get_schedule(
 ):
     schedule = await parse_schedule(current_user, db)
     return schedule
+
+
+@app.post('/notification')
+async def save_notifications(
+    notification_settings: NotificationSettingsSchema,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    settings = await save_notifications_settings(notification_settings, current_user, db)
+    return settings

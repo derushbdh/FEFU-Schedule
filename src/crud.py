@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import httpx
 from datetime import datetime, timedelta, timezone
 
-from src.models import User, Lesson
+from src.models import User, Lesson, NotificationSettings
 
 
 async def get_user_by_id(user_id: int, db: AsyncSession) -> User | None:
@@ -83,3 +83,34 @@ async def parse_schedule(user: User, db: AsyncSession):
     await db.commit()
 
     return lessons
+
+
+async def save_notifications_settings(
+    notification_settings: NotificationSettings,
+    user: User,
+    db: AsyncSession
+):
+    settings = await db.scalar(select(NotificationSettings).where(
+        NotificationSettings.user_id == user.id
+    ))
+
+    if settings:
+        settings.remind_minutes_before = notification_settings.remind_minutes_before
+        settings.is_sound_enabled = notification_settings.is_sound_enabled
+        settings.volume = notification_settings.volume
+        settings.melody_name = notification_settings.melody_name
+    else:
+        settings = NotificationSettings(
+            user_id=user.id,
+            remind_minutes_before=notification_settings.remind_minutes_before,
+            is_sound_enabled=notification_settings.is_sound_enabled,
+            volume=notification_settings.volume,
+            melody_name=notification_settings.melody_name,
+        )
+
+        db.add(settings)
+
+    await db.commit()
+    await db.refresh(settings)
+
+    return settings
